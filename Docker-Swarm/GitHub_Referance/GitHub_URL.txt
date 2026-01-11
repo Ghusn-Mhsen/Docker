@@ -1,0 +1,129 @@
+https://github.com/BretFisher/udemy-docker-mastery
+
+-----------------------------------------------------
+
+- Docker swarm in production example
+https://github.com/BretFisher/dogvscat
+
+
+
+More Swarm Stack Examples in Dog vs. Cat Repo
+Now that you've learned the features and workflows of Swarm, you're next steps are to try implementing my "Dog vs. Cat" example stack files. This repo on GitHub has a growing list of real-world examples for building out the tooling you'll likely need in production including:
+
+Portainer management GUI
+
+Prometheus monitoring stack
+
+ELK logging stack
+
+Traefik proxy stack
+
+Traefik proxy stack with Let's Encrypt
+
+I also have a DockerCon video on there about it, go check it out!
+
+https://github.com/BretFisher/dogvscat
+
+--------------------------------------------------------------
+
+
+Swarm Raft Quorum and Recovery (Laura Frank from DockerCon 2017)
+Also from DockerCon 2017, fellow Docker Captain and friend Laura Frank had a great session on the internals of Swarm Managers and how quorum of their Raft log works, called "Everything You Thought You Already Knew About Orchestration". She goes into the math of how you always need an odd number of Managers, and what happens when one or more fail.
+
+She then shows various recovery options in case you "loose quorum" in your Swarm cluster. This video is demo heavy, so it's worth watching the whole thing!
+
+Watch on YouTube: https://www.youtube.com/watch?v=Qsv-q8WbIZY
+---------------------------------------------------
+
+
+https://www.udemy.com/course/docker-swarm-mastery/learn/lecture/49085689#content
+
+
+2025 New features since this was recorded
+Swarm’s development pace has greatly slowed since this course’s last major update in 2019. They keep up with new dependency versions and security hotfixes, but neither Docker or Mirantis have added more than a few features in the last 6 years.
+
+Docker/Mirantis still update dependencies and fix any security updates, but at this point it seems Swarms featureset is mostly set. I still talk to people every week that use Swarm in production, so it's still a viable option for container orchestation when you don't want/need Kuberentes... but industry-wide support never really happened :(
+
+Also remember we try to track some of these things at bretfisher/awesome-swarm.
+
+Here's the small list of new features that I'm tracking (updated 2025):
+
+The biggest new things:
+Swarm Jobs (a special kind of Service)
+
+Swarm CSI Support (beta)
+
+Details
+Stacks / Services
+
+Add support for SwarmKit jobs in docker stack deploy. docker/cli#2907
+
+Add swarm jobs support to CLI docker/cli#2262
+
+Add support for swarm jobs moby/moby#40307
+
+Added ability to use swarm Configs as CredentialSpecs on services. docker/cli#1781
+
+Support ulimits on Swarm services. moby/moby#41284 docker/cli#2712
+
+Added support for sysctl options in services. moby/moby#37701
+
+Added support for maximum replicas per node. moby/moby#37940
+
+Networking
+
+Swarm-level networks can now be created with the Windows internal, l2bridge, and nat drivers. moby/swarmkit#3121, moby/moby#45291
+
+Volumes
+
+Add experimental support for SwarmKit cluster volumes (CSI). moby/moby#41982
+
+CLI: Add cluster volume (CSI) options to docker volume. docker/cli#3606
+
+CLI: Add cluster volume (CSI) support to docker stack. docker/cli#3662
+
+Other
+
+docker inspect now lets you inspect Swarm configs docker/cli#5573
+
+API: Add a Swarm header to GET /_ping and HEAD /_ping, allowing single-request detection of Swarm support. moby/moby#42064
+
+Add capabilities support to stack/service commands docker/cli#2687 docker/cli#2709 moby/moby#39173 moby/moby#41249
+
+Added support for GMSA CredentialSpecs from Swarmkit configs. moby/moby#38632
+
+Added support for filtering on node labels. moby/moby#37650
+
+Windows: Support added for named pipe mounts in docker service create + stack yml. moby/moby#37400
+
+VXLAN UDP Port configuration now supported. moby/moby#38102
+
+
+--------------------------------------------
+
+
+
+What's next?
+Learn from my community and growing content list, courses, and more.
+
+
+
+Join our fantastic, highly active Discord community
+I'm in chat daily with others discussing everything DevOps and cloud native. https://devops.fan
+
+Signup for My Newsletter for course updates and new releases
+I send out an email newsletter on course updates, new articles I've written, any big news in the container ecosystem, and other things you might find useful around containers and DevOps. You can signup at: 
+
+www.bretfisher.com/newsletter
+
+Have you joined my weekly live stream (over 5 years running!)
+Tools and people in the cloud native DevOps space. https://www.youtube.com/@BretFisher
+
+Curious about the tools used in my courses, live streams, and work?
+My desk, travel, and stream setups: https://kit.co/BretFisher
+
+My shell setup https://www.bretfisher.com/shell
+
+
+
+Here are all my course coupons on Udemy (including this one) for you to use or share. Thanks so much for supporting our thousands of hours of work across over 600 videos!

@@ -1,0 +1,87 @@
+# Swarm Basic Features and How to Use Them In Your Workflow
+
+## Scaling Out with Overlay Networking
+
+docker network create --driver overlay mydrupal
+
+docker network ls
+
+docker service create --name psql --network mydrupal -e POSTGRES_PASSWORD=mypass postgres
+
+docker service ls
+
+docker service ps psql
+
+docker container logs psql TAB COMPLETION
+
+docker service create --name drupal --network mydrupal -p 80:80 drupal
+
+docker service ps
+
+watch docker service ls
+
+docker service ps drupal
+
+docker service inspect drupal
+
+## Scaling Out with Routing Mesh
+
+docker service create --name search --replicas 3 -p 9200:9200 elasticsearch:2
+
+docker service ps search
+
+## Swarm Stacks and Production Grade Compose
+
+docker stack deploy -c example-voting-app-stack.yml voteapp
+
+docker stack
+
+docker stack ls
+
+docker stack ps
+
+docker container ls
+
+docker stack services voteapp
+
+docker stack ps voteapp
+
+docker network ls
+
+docker stack deploy -c example-voting-app-stack.yml voteapp
+
+## Using Secrets in Swarm Services
+
+docker secret create psql_user psql_user.txt
+
+echo "myDBpassWORD" | docker secret create psql_pass -
+
+docker secret ls
+
+docker secret inspect psql_user
+
+docker service create --name psql --secret psql_user --secret psql_pass -e POSTGRES_PASSWORD_FILE=/run/secrets/psql_pass -e POSTGRES_USER_FILE=/run/secrets/psql_user postgres
+
+docker service ps psql
+
+docker exec -it CONTAINER NAME bash
+
+docker logs psql.TAB COMPLETION
+
+docker service ps psql
+
+docker service update --secret-rm
+
+## Using Secrets with Swarm Stacks(docker compose sould be more than 3.1 version)
+
+docker service create --name search --replicas 3 -p 9200:9200 elasticsearch:2
+
+vim docker-compose.yml
+
+docker stack deploy -c docker-compose.yml mydb
+
+echo "myDBpassWORD" | docker secret create psql_pass - (create secret and store it in psql_pass and use it inside docker compose )
+
+docker secret ls
+
+docker stack rm mydb

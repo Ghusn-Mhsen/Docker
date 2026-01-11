@@ -1,0 +1,24 @@
+1 - # Create the manager node
+docker run -d --privileged --name manager --hostname manager docker:dind
+
+# Create worker node 1
+docker run -d --privileged --name worker1 --hostname worker1 docker:dind
+
+# Create worker node 2
+docker run -d --privileged --name worker2 --hostname worker2 docker:dind
+
+---------------------------------
+
+2 - # docker exec manager docker swarm init
+
+3 - # docker exec manaer docker info (ipv4)
+
+4 - # # Join worker1
+docker exec worker1 docker swarm join --token SWMTKN-1-xxxxxx manager:2377
+
+# Join worker2
+docker exec worker2 docker swarm join --token SWMTKN-1-xxxxxx manager:2377
+
+
+5 - # # Deploy nginx with 3 replicas
+docker exec manager docker service create --name web --replicas 3 -p 8080:80 nginx

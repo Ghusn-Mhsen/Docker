@@ -1,0 +1,94 @@
+🐳 Swarm Intro & Local Service
+
+1- docker info (Shows Docker engine details and whether Swarm mode is enabled)
+
+2- docker swarm init (Initializes Docker Swarm and makes the current node a manager)
+
+3- docker node ls (Lists all nodes in the Swarm cluster)
+
+4- docker node --help (Displays available node management commands)
+
+5- docker swarm --help (Displays Swarm-related commands and options)
+
+6- docker service --help (Displays service management commands)
+
+7- docker service create alpine ping 8.8.8.8 (Creates a service using Alpine that continuously pings Google DNS)
+
+8- docker service ls (Lists all running services in the Swarm)
+
+9- docker service ps NAME (Shows tasks/containers running for a specific service)
+
+10- docker container ls (Lists running containers on the current node)
+
+11- docker service update ID --replicas 3 (Scales the service to 3 replicas)
+
+12- docker service ls (Shows updated service status and replica count)
+
+13- docker service ps NAME (Shows updated tasks after scaling)
+
+14- docker update --help (Displays container update options)
+
+15- docker service update --help (Displays service update options)
+
+16- docker container ls (Shows containers created by the service)
+
+17- docker container rm -f NAME.1.ID (Force removes a container to test Swarm self-healing)
+
+18- docker service ls (Shows service is still running after container removal)
+
+19- docker service ps NAME (Shows Swarm recreated the missing container)
+
+20- docker service rm NAME (Removes the service from the Swarm)
+
+21- docker service ls (Confirms the service was removed)
+
+22- docker container ls (Shows no containers related to the removed service)
+
+🌐 Creating a 3-Node Swarm Cluster
+
+23- http://play-with-docker.com (Online environment for practicing Docker and Swarm)
+
+24- docker info (Checks Docker and Swarm status)
+
+25- docker-machine (Tool for creating and managing Docker hosts)
+
+26- docker-machine create node1 (Creates a new Docker host named node1)
+
+27- docker-machine ssh node1 (Connects to node1 via SSH)
+
+28- docker-machine env node1 (Displays environment variables to use node1 locally)
+
+29- docker info (Verifies Docker is running on node1)
+
+30- http://get.docker.com (Official script to install Docker)
+
+31- docker swarm init (Initializes Swarm on the first node)
+
+32- docker swarm init --advertise-addr IP_ADDRESS (Initializes Swarm using a specific network IP)
+
+33- docker node ls (Lists Swarm nodes)
+
+34- docker node update --role manager node2 (Promotes node2 to manager role)
+
+35- docker node ls (Verifies node roles)
+
+36- docker swarm join-token manager (Shows command to join another manager node)
+
+37- docker node ls (Confirms all nodes joined the cluster)
+
+38- docker service create --replicas 3 alpine ping 8.8.8.8 (Creates a service with 3 replicas across the cluster)
+
+39- docker service ls (Lists cluster services)
+
+40- docker node ps (Shows tasks running on the current node)
+
+41- docker node ps node2 (Shows tasks running specifically on node2)
+
+42- docker service ps NAME (Shows how service tasks are distributed across nodes)
+
+------------------------------------------
+
+- to create multi nodes and test it locally we can use different ways like:
+  - multipass 
+  - Docker in Docker
+

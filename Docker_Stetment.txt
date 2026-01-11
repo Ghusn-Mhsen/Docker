@@ -1,0 +1,352 @@
+------------------------ 1  ------------------------------
+
+FROM node:22
+
+WORKDIR /app
+
+COPY package.json .
+
+RUN npm install
+
+COPY . .
+
+EXPOSE 4000
+
+CMD ["npm","start" ]
+
+------------------------------
+1- docker build -t express-node-app .  (build Docker File (Image))
+2- docker image ls (List Image)
+3- docker ps (List Container )
+4- docker stop  express-node-app-container (stop Container)
+5- docker rm express-node-app-container -f (Remove Container)
+6- docker run --name express-node-app-container -d -p 4000:4000  express-node-app (run container with port forwordin)
+7- docker exec -it  express-node-app-container bash (open terminal in container)
+8- pwd (cmd->path directory)
+9- docker rmi <image-id> (dlelte image)
+--------------------------------------------------------------------------
+-------------------------------- 2 -----------------------------
+
+FROM node:22
+
+WORKDIR /app
+
+COPY package.json .
+
+RUN npm install
+
+COPY . .
+
+EXPOSE 4000
+
+CMD ["npm","run","start-dev" ]
+
+
+--------------------------------
+
+1- docker logs node-express-app-container (Show Logs Container)
+2- docker run --name node-express-app-container -v C:\Users\User\Desktop\Docker\1_node-app:/app -d -p 4000:4000 node-express-app (build container and sync beetwen local app and Container App using -v flag (Two way Binding <->))
+3- docker run --name node-express-app-container -v ${pwd}:/app:ro -d -p 4000:4000 node-express-app (Linux - Mac - PowerShell)   
+4-docker run --name node-express-app-container -v %cd%:/app:ro -d -p 4000:4000 node-express-app  (Windows) not Working 
+5- docker run --name node-express-app-container -v C:\Users\User\Desktop\Docker\1_node-app:/app:ro  -d -p 4000:4000 node-express-app (build container and sync beetwen local app and Container App using -v flag (one way Binding -> read only))
+6- docker run --name node-express-app-container -v ${pwd}:/app:ro -v /app/node_modules -d -p 4000:4000 node-express-app(one binding exept some folder (anonumos Valum))
+7- docker run --name node-express-app-container -v ${pwd}/src:/app/src:ro  -d -p 4000:4000 node-express-app (read only + oneBinding + anonumos Valum by spesific sync only in src Folder ) 
+
+----------------------------------------------------------------------------------------------
+
+------------------------------ 3 ---------------------------------------------
+version: "3"
+services:
+  node-app:
+    container_name: node-express-app-container
+    build: .
+    volumes:
+      - ./src:/app/src:ro
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - NODE_ENV=production
+
+    env_file:
+      - ./.env
+
+
+
+-----------------------------------------------------------------
+1- docker-compose up -d 
+2- docker-compose down
+3- ENV PORT=4000  (Enviroment varibale in Dockerfile) 
+   EXPOSE $PORT (Call Varibale in Dockerfile)
+
+4 - docker run --name node-express-app-container -v ${pwd}/src:/app/src:ro --env PORT=4000 --env NODE_ENV=development  -d -p 4000:4000 node-express-app (pass variable in docker command)
+5-  docker run --name node-express-app-container -v ${pwd}/src:/app/src:ro --env-file ./.env  -d -p 4000:4000 node-express-app (pass variable in docker command from .env file)
+6-  printenv (show enviroment Varibale) 
+7- docker-compose -f ./docker-compose.dev.yml up -d (Run docker compose from Multi Enviroment )
+8- docker-compose -f ./docker-compose.dev.yml down
+9- docker-compose -f ./docker-compose.yml -f ./docker-compose.dev.yml up -d (run from multi file)
+10- docker-compose -f ./docker-compose.yml -f ./docker-compose.dev.yml down 
+11- docker-compose -f ./docker-compose.yml -f ./docker-compose.dev.yml up -d --build (build Image befor run container)
+12-ls -d node* (search in folder)
+13- docker file for multi enviroment
+--------------------------------------------------------------
+
+FROM node:22
+
+WORKDIR /app
+
+COPY package.json .
+
+ARG NODE_ENV
+
+RUN if [ "$NODE_ENV" = "production" ]; \
+then npm install --only=production; \
+else npm install; \
+fi
+
+COPY . .
+
+EXPOSE 4000
+
+CMD ["npm","run","start-dev" ]
+
+--------------------------------------------
+#development
+version: "3"
+services:
+  node-app:
+    build:
+      context: .
+      args:
+        - NODE_ENV=development
+    volumes:
+      - ./src:/app/src:ro
+    environment:
+      - NODE_ENV=development
+    command: npm run start-dev
+---------------------------------------
+#production
+version: "3"
+services:
+  node-app:
+    build:
+      context: .
+      args:
+        - NODE_ENV=production
+    environment:
+      - NODE_ENV=production
+    command: npm  start
+
+-------------------------------------------
+#general
+version: "3"
+services:
+  node-app:
+    container_name: node-express-app-container
+    ports:
+      - "4000:4000"
+    env_file:
+      - ./.env
+
+-------------------------------------- Stages ---------------------------
+#docker File
+# base Stage
+FROM node:22 As base
+
+# Development Stage 
+FROM base As development
+WORKDIR /app
+COPY package.json .
+RUN npm install
+COPY . .
+EXPOSE 4000
+CMD ["npm","run","start-dev" ]
+
+# Production Stage
+FROM base As production
+
+WORKDIR /app
+COPY package.json .
+RUN npm install  --only=production
+COPY . .
+EXPOSE 4000
+CMD ["npm","start" ]
+----------------------------------------------------------------
+#production 
+
+version: "3"
+services:
+  node-app:
+    build:
+      context: .
+      target: production
+    environment:
+      - NODE_ENV=production
+    command: npm  start
+--------------------------------------------------------------------
+
+--------------------------------------- 4 ------------------------------
+
+1-docker logs  node-express-app-container -f(show logs Always)
+2-docker inspect container name (show all Details for the container including volumes and networking)
+3-docker network ls(show network)
+4-docker inspect  nestjs-api-tutorial_freecodecamp (spesific network)
+5-docker convert service name to IP Adrress
+6-mongo -u root -p example (connect to mongo cli)
+7-docker volume ls (show volume)
+8-docker volume rm volume id (delete volume)
+9-docker volume prune (dlete volume not used)
+10-
+----------------------------------------------------------
+
+ mongo:
+    image: mongo
+    container_name: mongodb-container
+    volumes: -mongo-db:/data/db  (store data from container  in volume name mono-db (type_2 from volume) )
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: example
+    ports:
+      - "27017:27017"
+#give name to value
+volumes:
+  mongo-db:
+--------------------------------------------------------------------
+
+11- docker-compose -f ./docker-compose.yml -f ./docker-compose.dev.yml down -v (stop container and delete volume)
+
+12- mongo + node + mongo express for ui
+
+----------------------------------------------------------
+
+version: "3"
+services:
+  node-app:
+    container_name: node-express-app-container
+    ports:
+      - "4000:4000"
+    env_file:
+      - ./.env
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo
+    container_name: mongodb-container
+    volumes:
+      - mongo-db:/data/db
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: example
+    ports:
+      - "27017:27017"
+
+  mongo-express:
+    image: mongo-express
+    restart: always
+    ports:
+      - 8081:8081
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: root
+      ME_CONFIG_MONGODB_ADMINPASSWORD: example
+      ME_CONFIG_MONGODB_URL: mongodb://root:example@mongo:27017/
+      ME_CONFIG_BASICAUTH: false
+
+volumes:
+  mongo-db:
+-------------------------------------------------------------------
+13-  Docker Compose For (node + mongoDB + expressMongo forUI + Redis + NGINX + Postgres with TypeOrm)
+
+-------------------------------------------------------------
+version: "3"
+services:
+  node-app:
+    container_name: node-express-app-container
+    ports:
+      - "4000:4000"
+    env_file:
+      - ./.env
+    depends_on:
+      - mongo
+      - redis
+      - postgres
+
+  mongo:
+    image: mongo
+    container_name: mongodb-container
+    volumes:
+      - mongo-db:/data/db
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: example
+    ports:
+      - "27017:27017"
+
+  mongo-express:
+    image: mongo-express
+    restart: always
+    ports:
+      - 8081:8081
+    depends_on:
+      - mongo
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: root
+      ME_CONFIG_MONGODB_ADMINPASSWORD: example
+      ME_CONFIG_MONGODB_URL: mongodb://root:example@mongo:27017/
+      ME_CONFIG_BASICAUTH: false
+
+  postgres:
+    image: postgres
+    container_name: postgres-container
+    volumes:
+      - postgres-db:/var/lib/postgresql/data
+    restart: always
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: example
+      POSTGRES_DB: mydatabase
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis
+    container_name: redis-container
+    ports:
+      - "6379:6379"
+    restart: always
+
+  nginx:
+    image: nginx:stable-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - node-app
+
+volumes:
+  mongo-db:
+  postgres-db:
+-------------------------------------------------------------------
+------------------------------ 6 --------------------------------------
+1-  docker login (connect to Repository)
+2- docker-compose -f ./docker-compose.yml -f ./docker-compose.dev.yml  build (build image from docker compose)
+3- docker push ghusnmhsen/codemesh:tagname (push image using docker)
+4- docker-compose -f ./docker-compose.yml -f ./docker-compose.dev.yml push node-app (push using docker-compose (push service name))
+5- docker-compose -f ./docker-compose.yml -f ./docker-compose.dev.yml  up -d (pull image from remote server) 
+6- 5- docker-compose -f ./docker-compose.yml -f ./docker-compose.dev.yml pull node-app (pull image from remote server inforce to get new update ) 
+------------------------------------------- load balancer ------------------------------
+1- docker-compose -f ./docker-compose.yml -f ./docker-compose.dev.yml  up -d --scale node-app=3 (scale node-app after stop name and [ort binding)
+2- docker run -d  --name watchtower -e WATCHTOWER_TRACE=true -e WATCHTOWER_POLL_INTERVAL=30  -v /var/run/docker.sock:/var/run/docker.sock containrrr/watchtower node-express-app-container (run watchtwoer only in one container)
+
+-----------------------------------------------------------------------------
+
+---------------------------- swarm ----------------------------------------
+1- docker swarm init (activ swarm )
+2- docker stack deploy -c docker-compose.yml -c docker-compose.prod.yml express-app (create stack and deploy service to stack and pull update from remote image)
+3- docker stack ls (list stack)
+4-  docker stack services express-app (show service in stack)
+5- docker stack ps express-app (show runing container)

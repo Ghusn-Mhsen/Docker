@@ -1,0 +1,1 @@
+https://github.com/docker-library/healthcheck/blob/master/mongo/docker-healthcheck

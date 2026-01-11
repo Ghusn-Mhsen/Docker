@@ -1,0 +1,7 @@
+# Introduction and Course Overview
+
+## Your First Swarm Service
+
+http://play-with-docker.com
+
+docker service create --name hello --replicas 3 --detach=false --publish 8080:80 nginx
